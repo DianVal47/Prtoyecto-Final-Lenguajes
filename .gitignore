@@ -1,0 +1,10 @@
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+parsetab.py
+# imagenes que genera la app al compilar (las de las pruebas si se suben)
+ast_imagenes/ast_*.png
+.vscode/
+.idea/
