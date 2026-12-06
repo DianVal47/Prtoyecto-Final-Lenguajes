@@ -1,0 +1,37 @@
+# prueba_mock_tac.py
+# Prueba de la Pareja 2 en las horas 1 a 3: arma un AST "a mano" (sin parser)
+# con las clases de ast_nodes.py para probar el TACGenerator.
+# Correr desde la raiz:  python pruebas/prueba_mock_tac.py
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from ast_nodes import (ProgramNode, DeclNode, AssignNode, BinOpNode,  # noqa: E402
+                       LiteralNode, VarNode, WhileNode, IfNode, PrintNode)
+from tac_generator import TACGenerator  # noqa: E402
+
+# int n = 4; int fact = 1;
+# while (n > 1) { fact = fact * n; n = n - 1; }
+# if (fact >= 24) { print(fact); } else { print(0); }
+ast = ProgramNode([
+    DeclNode("int", "n", LiteralNode("4", "int")),
+    DeclNode("int", "fact", LiteralNode("1", "int")),
+    WhileNode(
+        BinOpNode(">", VarNode("n"), LiteralNode("1", "int")),
+        [
+            AssignNode("fact", BinOpNode("*", VarNode("fact"), VarNode("n"))),
+            AssignNode("n", BinOpNode("-", VarNode("n"), LiteralNode("1", "int"))),
+        ],
+    ),
+    IfNode(
+        BinOpNode(">=", VarNode("fact"), LiteralNode("24", "int")),
+        [PrintNode(VarNode("fact"))],
+        [PrintNode(LiteralNode("0", "int"))],
+    ),
+])
+
+gen = TACGenerator()
+print(gen.generate(ast))
+print("\n--- segunda vez (los contadores se deben reiniciar) ---")
+print(gen.generate(ast).splitlines()[2])  # debe volver a salir L0:

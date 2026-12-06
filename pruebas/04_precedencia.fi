@@ -1,0 +1,9 @@
+// precedencia y asociatividad de operadores
+int x = 2 + 3 * 4;          // 14, primero la multiplicacion
+int y = (2 + 3) * 4;        // 20
+int z = 10 - 4 - 3;         // asociativo a la izquierda: (10-4)-3
+int w = -x + y % 3;
+bool ok = x < y && !(z == 3) || false;
+print(x);
+print(w);
+print(ok);
