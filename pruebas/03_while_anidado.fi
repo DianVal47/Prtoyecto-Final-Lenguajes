@@ -1,0 +1,17 @@
+// tablas de multiplicar del 1 al 3, solo imprime los pares
+int i = 1;
+int j;
+while (i <= 3) {
+    j = 1;
+    while (j <= 10) {
+        if ((i * j) % 2 == 0) {
+            print(i * j);
+        } else {
+            if (j == 10) {
+                print(-1);
+            }
+        }
+        j = j + 1;
+    }
+    i = i + 1;
+}

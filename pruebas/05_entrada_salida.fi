@@ -1,0 +1,16 @@
+// promedio de calificaciones con flotantes
+float suma = 0.0;
+float cal;
+int n;
+int k = 0;
+bool aprobado;
+read(n);
+while (k < n) {
+    read(cal);
+    suma = suma + cal;
+    k = k + 1;
+}
+float prom = suma / n;
+aprobado = prom >= 6.0;
+print(prom);
+print(aprobado);
