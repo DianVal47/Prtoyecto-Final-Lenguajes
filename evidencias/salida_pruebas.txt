@@ -1,0 +1,25 @@
+Generating LALR tables
+== Programas validos ==
+  OK  01_factorial.fi          tokens= 35  lineas TAC=12
+  OK  02_if_else.fi            tokens= 50  lineas TAC=13
+  OK  03_while_anidado.fi      tokens= 78  lineas TAC=30
+  OK  04_precedencia.fi        tokens= 70  lineas TAC=22
+  OK  05_entrada_salida.fi     tokens= 72  lineas TAC=19
+== Programas con errores (pruebas cruzadas) ==
+  OK  e1_lexico.fi -> 5 error(es) detectado(s)
+        [Léxico] linea 3, col 11: caracter no valido '@'
+        [Léxico] linea 5, col 11: caracter no valido '#'
+        [Sintáctico] linea 3, col 13: token inesperado '2' (INTNUM)
+        [Sintáctico] linea 5, col 13: token inesperado '2' (INTNUM)
+        [Sintáctico] linea 9, col 1: token inesperado '}' (RBRACE)
+        TAC parcial generado sin tronar (11 lineas)
+  OK  e2_sintactico.fi -> 2 error(es) detectado(s)
+        [Sintáctico] linea 6, col 9: token inesperado 'i' (ID)
+        [Sintáctico] linea 8, col 17: token inesperado '*' (TIMES)
+        TAC parcial generado sin tronar (15 lineas)
+  OK  e3_llave_faltante.fi -> 1 error(es) detectado(s)
+        [Sintáctico] linea 4, col 14: token inesperado '{' (LBRACE)
+        TAC parcial generado sin tronar (7 lineas)
+== Factorial igual al ejemplo del Anexo 1: OK ==
+
+Resultado: 5/5 validos, 3/3 con errores, todo bien
