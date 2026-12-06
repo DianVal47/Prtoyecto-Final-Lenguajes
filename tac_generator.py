@@ -65,6 +65,44 @@ class TACGenerator:
         if val_addr is not None:
             self.emit(f"{node.var_name} = {val_addr}")
 
+    def visit_IfNode(self, node):
+        cond_addr = self.visit(node.cond)
+        if node.else_body:
+            l_else = self.new_label()
+            l_end = self.new_label()
+            self.emit(f"ifFalse {cond_addr} goto {l_else}")
+            self.visit_block(node.then_body)
+            self.emit(f"goto {l_end}")
+            self.emit_label(l_else)
+            self.visit_block(node.else_body)
+            self.emit_label(l_end)
+        else:
+            l_end = self.new_label()
+            self.emit(f"ifFalse {cond_addr} goto {l_end}")
+            self.visit_block(node.then_body)
+            self.emit_label(l_end)
+
+    def visit_WhileNode(self, node):
+        l_inicio = self.new_label()
+        l_fin = self.new_label()
+        self.emit_label(l_inicio)
+        cond_addr = self.visit(node.cond)
+        self.emit(f"ifFalse {cond_addr} goto {l_fin}")
+        self.visit_block(node.body)
+        self.emit(f"goto {l_inicio}")
+        self.emit_label(l_fin)
+
+    def visit_ReadNode(self, node):
+        self.emit(f"read {node.var_name}")
+
+    def visit_PrintNode(self, node):
+        addr = self.visit(node.expr)
+        self.emit(f"print {addr}")
+
+    def visit_ErrorNode(self, node):
+        # AST parcial: la sentencia con error se salta
+        self.instructions.append(f"    ; sentencia con error en linea {node.lineno} (omitida)")
+
     # ---------- expresiones ----------
 
     def visit_BinOpNode(self, node):
@@ -72,6 +110,12 @@ class TACGenerator:
         r_addr = self.visit(node.right)
         t = self.new_temp()
         self.emit(f"{t} = {l_addr} {node.op} {r_addr}")
+        return t
+
+    def visit_UnaryOpNode(self, node):
+        addr = self.visit(node.expr)
+        t = self.new_temp()
+        self.emit(f"{t} = {node.op}{addr}")
         return t
 
     def visit_LiteralNode(self, node):
