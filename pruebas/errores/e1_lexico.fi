@@ -1,0 +1,9 @@
+// error lexico: caracteres que no existen en FI-Lang
+int x = 5;
+int y = 3 @ 2;
+while (x > 0) {
+    if (x # 2 == 0) {
+        print(x);
+    }
+    x = x - 1;
+}
