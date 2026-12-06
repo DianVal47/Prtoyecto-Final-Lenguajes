@@ -47,6 +47,6 @@ Equipo de 5 integrantes:
 
 | Programa | Lo diseñó | Lo corrió | Resultado |
 |---|---|---|---|
-| pruebas/errores/e1_lexico.fi | Pareja 1 | Pareja 2 | |
-| pruebas/errores/e2_sintactico.fi | Pareja 1 | Pareja 2 | |
-| pruebas/errores/e3_llave_faltante.fi | Pareja 1 | Pareja 2 | |
+| pruebas/errores/e1_lexico.fi | Pareja 1 | Pareja 2 | marca el error lexico con linea y columna |
+| pruebas/errores/e2_sintactico.fi | Pareja 1 | Pareja 2 | marca el error sintactico con linea y columna y el parser sigue con el resto del programa |
+| pruebas/errores/e3_llave_faltante.fi | Pareja 1 | Pareja 2 | marca la llave faltante y saca su tac parcial |
